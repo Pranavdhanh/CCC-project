@@ -1,13 +1,15 @@
+import java.time.format.DateTimeFormatter; 
+import java.time.*;
 class Student{
     private String name,rno;
     private String email,pass;
-    private String dob;
+    private LocalDate dob;
      Student(String a,String b,String c,String d,String e){
         name=a;
         rno=b;
         email=c;
         pass=d;
-        dob=e;
+        dob=LocalDate.parse(e, DateTimeFormatter.ofPattern("dd-MM-yyyy"));
      }
      String getName(){
         return name;
@@ -21,7 +23,7 @@ class Student{
      String getpass(){
         return pass;
      }
-     String getdob(){
+     LocalDate getdob(){
         return dob;
      }
 }
